@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的校友卡</title>
+    <style>
+        body { margin: 0; padding: 20px; background: #f0f0f0; }
+        .card {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        #bg { width: 100%; display: block; }
+        #live-time {
+            position: absolute;
+            top: 71.8%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3.5vw;
+            font-weight: 600;
+            color: #FF4500;
+            font-family: -apple-system, sans-serif;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <img id="bg" src="bg.jpg">
+        <div id="live-time"></div>
+    </div>
+
+    <script>
+        function updateTime() {
+            const d = new Date();
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            const h = String(d.getHours()).padStart(2, '0');
+            const mi = String(d.getMinutes()).padStart(2, '0');
+            const s = String(d.getSeconds()).padStart(2, '0');
+            document.getElementById('live-time').innerText = `${y}-${m}-${dd} ${h}:${mi}:${s}`;
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+</body>
+</html>
